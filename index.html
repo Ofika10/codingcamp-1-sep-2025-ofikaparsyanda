@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo List - Ofika Parsyanda</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body class="bg-[#0f172a] flex justify-center items-center h-screen">
+    <!-- Card Container -->
+    <div class="bg-[#1e293b] text-white p-6 rounded-xl shadow-lg w-[600px]">
+      <h1 class="text-2xl font-bold text-center mb-4">Todo List</h1>
+
+      <!-- Input Section -->
+      <div class="flex gap-2 mb-4">
+        <input
+          type="text"
+          id="todo-input"
+          placeholder="Add a todo..."
+          class="flex-1 px-3 py-2 rounded-md bg-[#0f172a] text-white border border-gray-600 focus:outline-none"
+        />
+        <input
+          type="date"
+          id="todo-date-input"
+          class="px-3 py-2 rounded-md bg-[#0f172a] text-white border border-gray-600 focus:outline-none"
+        />
+        <button
+          id="add-todo-button"
+          onclick="validateInput();"
+          class="bg-blue-500 hover:bg-blue-600 px-4 rounded-md"
+        >
+          +
+        </button>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex justify-between mb-4">
+        <!-- Select filter -->
+        <select
+          id="filter-select"
+          onchange="filterTodo();"
+          class="bg-gray-600 text-white px-4 py-2 rounded-md"
+        >
+          <option value="all">All</option>
+          <option value="completed">Completed</option>
+          <option value="pending">Pending</option>
+        </select>
+
+        <button
+          class="bg-blue-500 hover:bg-blue-600 px-4 py-2 rounded-md"
+          onclick="deleteAllTodo();"
+        >
+          Delete All
+        </button>
+      </div>
+
+      <!-- Todo List Table -->
+      <div class="overflow-x-auto">
+        <table class="w-full text-center border-collapse">
+          <thead class="bg-[#0f172a] text-gray-300">
+            <tr>
+              <th class="px-4 py-2">Task</th>
+              <th class="px-4 py-2">Due Date</th>
+              <th class="px-4 py-2">Status</th>
+              <th class="px-4 py-2">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="todo-list" class="bg-[#0f172a]">
+            <tr>
+              <td colspan="4" class="py-4 text-gray-400">No task found</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- External JS -->
+    <script src="js/script.js"></script>
+  </body>
+</html>
